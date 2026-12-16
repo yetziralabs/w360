@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workaholic360 (W360) — Join the First 100</title>
+  <meta name="description" content="W360 is building a connected ecosystem where AI and people work together to create a seamless apply-to-hire experience. Join the First 100 founding community." />
+  <link rel="icon" href="W360-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ========== ANNOUNCEMENT ========== -->
+  <div class="announce" role="region" aria-label="Announcement">
+    <p>Our First 100 Community Now Live! Founding members get 6 months free. <a href="#join">Join now →</a></p>
+    <button class="announce__close" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo" aria-label="W360 home">
+        <img src="W360-logo.svg" alt="W360" width="66" height="36" />
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#first100">First 100</a>
+        <a href="#apply">Apply</a>
+        <a href="#hire">Hire</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="#" class="btn btn--ghost btn--sm">Investors</a>
+        <a href="#join" class="btn btn--primary btn--sm">Join the First 100</a>
+      </div>
+
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <span class="nav__progress" aria-hidden="true"></span>
+
+    <div class="nav__drawer">
+      <a href="#first100">First 100</a>
+      <a href="#apply">Apply</a>
+      <a href="#hire">Hire</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="btn btn--ghost">Investors</a>
+      <a href="#join" class="btn btn--primary">Join the First 100</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <canvas class="hero__grid" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero__copy">
+          <span class="tag hero__eyebrow" data-reveal>For job seekers who are tired of portals that never answer.</span>
+
+          <h1 class="hero__title" data-reveal>Your job search, done by a system proven on 350+ interviews.</h1>
+
+          <p class="hero__offer" data-reveal>Join the First 100 now and get <strong>6 months free</strong> ($1,194 value). Participate meaningfully with us and get <strong>free lifetime access</strong> (unlimited value).</p>
+
+          <div class="hero__ctas" data-reveal>
+            <a href="#join" class="btn btn--primary btn--arrow" data-join="candidate">Join as a candidate
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#join" class="btn btn--ghost" data-join="employer">I am hiring</a>
+          </div>
+
+        </div>
+
+        <div class="hero__visual" data-reveal>
+          <!-- Wide photo + interviews card -->
+          <div class="shot shot--wide" data-tilt>
+            <img class="shot__img" data-parallax="-0.1" src="assets/hero-highfive.jpg" alt="A diverse team high-fiving around a meeting table" />
+            <div class="hcard hcard--stat" data-parallax="0.08">
+              <div class="hcard__top">
+                <span>Interviews landed</span>
+                <button class="hcard__more" aria-label="More options"><i></i><i></i><i></i></button>
+              </div>
+              <div class="hcard__row">
+                <b class="hcard__num" data-count="280" data-suffix="+">280+</b>
+                <span class="hcard__chip">by hand · 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portrait + pipeline card -->
+          <div class="shot shot--tall" data-tilt>
+            <img class="shot__img" data-parallax="-0.14" src="assets/hero-team.jpg" alt="A hiring manager reviewing applications with two team members" />
+            <div class="hcard hcard--pipe" data-parallax="0.12">
+              <div class="hcard__top">
+                <span>Your application pipeline</span>
+                <span class="chip chip--live"><i></i>Live</span>
+              </div>
+              <b class="hcard__title">Matched 12 new roles</b>
+              <div class="pipe" role="img" aria-label="Of 12 roles: 9 submitted, 1 approved, 2 drafted">
+                <span class="pipe__seg l1" style="flex-grow: 9"></span>
+                <span class="pipe__seg l2" style="flex-grow: 1"></span>
+                <span class="pipe__seg l3" style="flex-grow: 2"></span>
+              </div>
+              <div class="pipe__legend">
+                <span><i class="l1"></i>Submitted <b>9</b></span>
+                <span><i class="l2"></i>Approved <b>1</b></span>
+                <span><i class="l3"></i>Drafted <b>2</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WHAT IS W360 ========== -->
+    <section class="section" id="what">
+      <div class="container">
+        <div class="section__head section__head--center" data-reveal>
+          <span class="tag"><i class="tag__spark">✦</i> What is W360?</span>
+          <h2 class="h2">AI and people <br/>working together</h2>
+        </div>
+
+        <div class="what">
+          <article class="tile what__diagram" data-reveal>
+            <svg class="what__rings" data-parallax="-0.06" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="400" cy="200" r="150"/><circle cx="400" cy="200" r="240"/><circle cx="400" cy="200" r="330"/>
+            </svg>
+            <div class="loop">
+              <div class="loop__node">
+                <span class="loop__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+                <b>Apply</b>
+              </div>
+              <div class="loop__link" aria-hidden="true"><i></i><i></i></div>
+              <div class="loop__node loop__node--core">
+                <span class="loop__core"><img src="W360-logo.svg" alt="" /></span>
+                <b>AI &amp; People</b>
+              </div>
+              <div class="loop__link" aria-hidden="true"><i></i><i></i></div>
+              <div class="loop__node">
+                <span class="loop__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m9 13.5 2 2 4-4"/></svg></span>
+                <b>Hire</b>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile what__statement" data-reveal>
+            <svg class="tile__rings" data-parallax="-0.08" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="360" cy="400" r="220"/><circle cx="360" cy="400" r="150"/><circle cx="360" cy="400" r="80"/>
+            </svg>
+            <span class="what__deg">360°</span>
+            <h3>One ecosystem for a 360° experience.</h3>
+            <p>AI intelligence. Human expertise. Elevated outcomes for candidates and employers.</p>
+          </article>
+
+          <article class="tile what__body" data-reveal>
+            <div><span class="num">01</span><p>W360 is building a connected ecosystem where AI and people work together to create a seamless apply-to-hire experience.</p></div>
+            <div><span class="num">02</span><p>Our platform intelligently brings together professionals and hiring teams in one unified journey - streamlining discovery, applications, hiring workflows, and decision-making through AI intelligence, continuous learning, and human expertise.</p></div>
+            <div><span class="num">03</span><p>By combining intelligent automation with meaningful human connection, W360 delivers a faster, smarter, and more transparent experience from first opportunity to final hire.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FIRST 100 ========== -->
+    <section class="section section--tint" id="first100">
+      <div class="container">
+        <div class="section__head section__head--split" data-reveal>
+          <div>
+            <span class="tag"><i class="tag__spark">✦</i> First 100</span>
+            <h2 class="h2">What is the W360 <br/>First 100 Community?</h2>
+          </div>
+          <p class="lead">We are building W360 in the open and we want 100 people in the room while we do it. Fifty candidates. Fifty hiring professionals. The First 100 will take W360 from prototype to market with us.</p>
+        </div>
+
+        <div class="audience">
+          <article class="tile aud" data-reveal>
+            <img class="aud__photo aud__photo--candidates" data-parallax="-0.08" src="assets/aud-candidates.jpg" alt="" />
+            <div class="aud__body">
+              <div class="aud__top"><h3>Candidates</h3><span class="spots"><i></i>50 spots</span></div>
+              <p>W360 surfaces matched roles, tailors your resume and cover letter, and submits with a real human checking every application before it goes out. Track every response, prep for every interview, and get coaching when you need it - from AI or a real person.</p>
+              <a href="#join" class="btn btn--primary btn--arrow btn--sm" data-join="candidate">Join as a candidate
+                <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="tile aud aud--navy" data-reveal>
+            <img class="aud__photo" data-parallax="-0.08" src="assets/aud-hiring.jpg" alt="" />
+            <div class="aud__body">
+              <div class="aud__top"><h3>Hiring Professionals</h3><span class="spots"><i></i>50 spots</span></div>
+              <p>Access a unified network of qualified talent, explore robust candidate profiles with pre-screening videos, create tailored assessments, manage your shortlist, and connect directly with candidates - all from one ecosystem.</p>
+              <a href="#join" class="btn btn--light btn--arrow btn--sm" data-join="employer">Join as a hiring professional
+                <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead" data-reveal>Founding Member Benefits</h3>
+        <div class="benefits">
+          <article class="tile benefit benefit--seat" data-reveal>
+            <div class="benefit__text">
+              <h4>Permanent seat at the table</h4>
+              <p>Your name attached to the product from day one, not after it launches</p>
+            </div>
+            <div class="roll">
+              <span class="roll__title" aria-hidden="true">Founding members</span>
+              <ol class="roll__list">
+                <li aria-hidden="true"><span class="roll__mark"></span><span class="roll__line" style="--w: 62%"></span></li>
+                <li aria-hidden="true"><span class="roll__mark"></span><span class="roll__line" style="--w: 48%"></span></li>
+                <li aria-hidden="true"><span class="roll__mark"></span><span class="roll__line" style="--w: 70%"></span></li>
+                <li class="roll__you">
+                  <span class="roll__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg></span>
+                  <input class="roll__input" id="rollName" type="text" maxlength="28" placeholder="Your name" autocomplete="given-name" enterkeyhint="done"
+                         aria-label="Type your name to take a seat on the founders' roll" />
+                  <span class="roll__hint" aria-hidden="true">Enter ↵</span>
+                </li>
+              </ol>
+              <p class="sr-only" id="rollStatus" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="tile benefit benefit--small" data-reveal>
+            <h4 class="benefit__row"><span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></span>Early access</h4>
+            <p>Use the product before anyone else and let us know what you think</p>
+            <div class="mini" aria-hidden="true">
+              <span class="mini__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span>
+              <span class="mini__text"><strong>Beta build</strong><small>Unlocked for founders</small></span>
+              <span class="mini__tag">New</span>
+            </div>
+          </article>
+
+          <article class="tile benefit benefit--badge" data-reveal>
+            <div class="badge-art" aria-hidden="true">
+              <span class="badge-art__seal">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.56 10.74 20.2 9.16c-.26-.3-.47-.86-.47-1.26V6.2c0-1.06-.87-1.93-1.93-1.93h-1.7c-.39 0-.96-.21-1.26-.47l-1.58-1.36c-.69-.59-1.82-.59-2.52 0L9.17 3.81c-.3.25-.87.46-1.26.46H6.18c-1.06 0-1.93.87-1.93 1.93v1.71c0 .39-.21.95-.46 1.25l-1.35 1.59c-.58.69-.58 1.81 0 2.5l1.35 1.59c.25.3.46.86.46 1.25v1.71c0 1.06.87 1.93 1.93 1.93h1.73c.39 0 .96.21 1.26.47l1.58 1.36c.69.59 1.82.59 2.52 0l1.58-1.36c.3-.26.86-.47 1.26-.47h1.7c1.06 0 1.93-.87 1.93-1.93v-1.7c0-.39.21-.96.47-1.26l1.36-1.58c.58-.69.58-1.83-.01-2.52Z"/><path d="m12 7.6 1.3 2.7 3 .4-2.2 2.1.5 3L12 14.4l-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff"/></svg>
+              </span>
+              <span class="badge-art__pill">Founding Member</span>
+              <span class="badge-art__name" data-name-echo></span>
+            </div>
+            <div class="benefit__text">
+              <h4>Founding member badge</h4>
+              <p>Permanent recognition on your profile</p>
+            </div>
+          </article>
+
+          <article class="tile benefit benefit--small" data-reveal>
+            <h4 class="benefit__row"><span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Direct influence</h4>
+            <p>Your feedback shapes what gets built next</p>
+            <div class="mini" aria-hidden="true">
+              <span class="mini__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+              <span class="mini__text"><strong>Your idea</strong><small>Shortlist filters</small></span>
+              <span class="mini__tag mini__tag--done">Planned</span>
+            </div>
+          </article>
+
+          <article class="tile benefit benefit--community" data-reveal>
+            <div class="benefit__text">
+              <h4>Exclusive community</h4>
+              <p>Access to private First 100 group. Interact with other founding members and shape product in real time</p>
+            </div>
+            <div class="crowd" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" />
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" />
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" />
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" />
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&crop=faces&w=96&h=96&q=80" alt="" />
+              <span class="crowd__count">First 100</span>
+            </div>
+          </article>
+
+          <article class="tile benefit benefit--team" data-reveal>
+            <div class="benefit__text">
+              <h4>Interact with team</h4>
+              <p>Chat with founder, participate in monthly live Q&amp;A, and be first to see new content</p>
+            </div>
+            <div class="chat" aria-hidden="true">
+              <div class="chat__row chat__row--them">
+                <span class="chat__avatar">W</span>
+                <span class="chat__typing"><i></i><i></i><i></i></span>
+                <span class="chat__bubble">Welcome to the First 100!</span>
+              </div>
+              <div class="chat__row chat__row--me">
+                <span class="chat__bubble">Glad to be here. Quick idea for the shortlist view?</span>
+              </div>
+              <div class="chat__row chat__row--them">
+                <span class="chat__avatar">W</span>
+                <span class="chat__typing"><i></i><i></i><i></i></span>
+                <span class="chat__bubble">Love it. Bring it to the live Q&amp;A.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FLYWHEEL ========== -->
+    <section class="fly" id="flywheel">
+      <svg class="fly__rings" data-parallax="-0.15" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="900" cy="300" r="520"/><circle cx="900" cy="300" r="400"/><circle cx="80" cy="-60" r="220"/>
+      </svg>
+      <div class="container fly__inner">
+        <div class="fly__copy" data-reveal>
+          <span class="tag tag--dark"><i class="tag__spark">✦</i> The W360 Flywheel</span>
+          <h2 class="h2">Continuous momentum throughout the employment ecosystem</h2>
+          <p class="lead">Supply feeds demand and demand feeds supply, a self-reinforcing loop that gets better with scale.</p>
+          <div class="wheel__card">
+            <span class="wheel__card-icon">↻</span>
+            <div>
+              <strong>Continuous Learning</strong>
+              <p>Searching, applying, sourcing, hiring - every activity enhances the performance of the entire system</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel" data-reveal>
+          <div class="wheel__track" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+              <circle class="wheel__path" cx="200" cy="200" r="150" pathLength="1" />
+              <circle class="wheel__inner" cx="200" cy="200" r="104" />
+            </svg>
+          </div>
+          <div class="wheel__spin">
+            <span class="wheel__node" style="--a:0deg"><b>Searching</b></span>
+            <span class="wheel__node" style="--a:90deg"><b>Applying</b></span>
+            <span class="wheel__node" style="--a:180deg"><b>Sourcing</b></span>
+            <span class="wheel__node" style="--a:270deg"><b>Hiring</b></span>
+          </div>
+          <div class="wheel__center">
+            <img src="W360-logo.svg" alt="" />
+            <b>Workaholic360</b>
+            <span>Flywheel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== APPLY360 ========== -->
+    <section class="section" id="apply">
+      <div class="container">
+        <div class="section__head section__head--split" data-reveal>
+          <div>
+            <span class="tag"><i class="tag__spark">✦</i> Apply360</span>
+            <h2 class="h2">The job search engine that does the work for you</h2>
+          </div>
+          <p class="slogan">We Apply, <span>You Chill</span></p>
+        </div>
+
+        <div class="engine">
+          <div class="features">
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <h4>Daily Sourcing</h4>
+              <p>AI agents source matching roles every single day so opportunities never slip past you.</p>
+            </article>
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+              <h4>Tailored Drafts</h4>
+              <p>Every application is drafted and tailored to the specific role and company.</p>
+            </article>
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon feat__icon--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/></svg></span>
+              <h4>Human Approval</h4>
+              <p>A human reviewer approves every application before it is ever submitted.</p>
+            </article>
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span>
+              <h4>Outreach &amp; Referrals</h4>
+              <p>Send hiring-manager outreach and LinkedIn referral requests drafted for you.</p>
+            </article>
+          </div>
+
+          <article class="tile mock mock--pipeline" data-reveal>
+            <div class="mock__head">
+              <div>
+                <strong>Your application pipeline</strong>
+                <span>Automated end-to-end</span>
+              </div>
+              <span class="chip chip--live"><i></i>Live</span>
+            </div>
+            <ol class="timeline">
+              <li><span class="timeline__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><div><strong>Matched 12 new roles</strong><small>Today, 8:00 AM</small></div></li>
+              <li><span class="timeline__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><strong>Drafted application — Acme Corp</strong><small>8:14 AM</small></div></li>
+              <li><span class="timeline__dot timeline__dot--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><strong>Reviewer approved</strong><small>9:02 AM</small></div></li>
+              <li><span class="timeline__dot timeline__dot--done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><div><strong>Submitted to Acme Corp</strong><small>9:05 AM</small></div></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HIRE360 ========== -->
+    <section class="section section--tint" id="hire">
+      <div class="container">
+        <div class="section__head section__head--split" data-reveal>
+          <div>
+            <span class="tag"><i class="tag__spark">✦</i> Hire360</span>
+            <h2 class="h2">The hiring engine where AI finds the signal and you make the hire</h2>
+          </div>
+          <p class="slogan">Swipe. Shortlist. <span>Hire.</span></p>
+        </div>
+
+        <div class="engine engine--flip">
+          <div class="mock-stack" data-reveal>
+            <article class="cand" id="candCard" aria-label="Candidate: James Adeyemi">
+              <div class="cand__head">
+                <span class="cand__avatar">
+                  <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?auto=format&fit=crop&crop=faces&w=160&h=160&q=80" alt="James Adeyemi" width="52" height="52" />
+                  <span class="cand__verified" role="img" aria-label="Verified profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.56 10.7401L20.2 9.16006C19.94 8.86006 19.73 8.30006 19.73 7.90006V6.20006C19.73 5.14006 18.86 4.27006 17.8 4.27006H16.1C15.71 4.27006 15.14 4.06006 14.84 3.80006L13.26 2.44006C12.57 1.85006 11.44 1.85006 10.74 2.44006L9.17 3.81006C8.87 4.06006 8.3 4.27006 7.91 4.27006H6.18C5.12 4.27006 4.25 5.14006 4.25 6.20006V7.91006C4.25 8.30006 4.04 8.86006 3.79 9.16006L2.44 10.7501C1.86 11.4401 1.86 12.5601 2.44 13.2501L3.79 14.8401C4.04 15.1401 4.25 15.7001 4.25 16.0901V17.8001C4.25 18.8601 5.12 19.7301 6.18 19.7301H7.91C8.3 19.7301 8.87 19.9401 9.17 20.2001L10.75 21.5601C11.44 22.1501 12.57 22.1501 13.27 21.5601L14.85 20.2001C15.15 19.9401 15.71 19.7301 16.11 19.7301H17.81C18.87 19.7301 19.74 18.8601 19.74 17.8001V16.1001C19.74 15.7101 19.95 15.1401 20.21 14.8401L21.57 13.2601C22.15 12.5701 22.15 11.4301 21.56 10.7401ZM16.16 10.1101L11.33 14.9401C11.19 15.0801 11 15.1601 10.8 15.1601C10.6 15.1601 10.41 15.0801 10.27 14.9401L7.85 12.5201C7.56 12.2301 7.56 11.7501 7.85 11.4601C8.14 11.1701 8.62 11.1701 8.91 11.4601L10.8 13.3501L15.1 9.05006C15.39 8.76006 15.87 8.76006 16.16 9.05006C16.45 9.34006 16.45 9.82006 16.16 10.1101Z"/></svg>
+                  </span>
+                </span>
+                <div class="cand__who">
+                  <strong>James Adeyemi</strong>
+                  <span>Senior Data Analyst · Halden Analytics</span>
+                </div>
+                <div class="match" style="--t: 91" role="img" aria-label="91% match">
+                  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" pathLength="1"/><circle class="match__bar" cx="22" cy="22" r="19" pathLength="1"/></svg>
+                  <span aria-hidden="true"><b></b><small>Match</small></span>
+                </div>
+              </div>
+
+              <p class="cand__meta"><span>Atlanta, GA</span><span>Remote-ready</span><span>Authorised</span></p>
+              <ul class="cand__skills" aria-label="Skills">
+                <li>SQL</li><li>Python</li><li>Tableau</li><li>Power BI</li>
+              </ul>
+
+              <div class="cand__badge">
+                <span class="cand__medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+                <div>
+                  <strong>Multi-Screened <em>Credibility Badge</em></strong>
+                  <span>Passed 4 employer screenings · Assessment score 88th percentile</span>
+                </div>
+              </div>
+
+              <div class="cand__video">
+                <span class="cand__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+                <div><strong>Video intro available</strong><span>58 seconds · recorded 3 days ago</span></div>
+                <a href="#" class="cand__watch">Watch</a>
+              </div>
+
+              <div class="cand__actions">
+                <button type="button" class="cand__btn cand__btn--pass" data-decision="pass">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Pass
+                </button>
+                <button type="button" class="cand__btn cand__btn--short" data-decision="shortlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Shortlist
+                </button>
+              </div>
+
+              <span class="cand__stamp cand__stamp--short" aria-hidden="true">Shortlisted</span>
+              <span class="cand__stamp cand__stamp--pass" aria-hidden="true">Passed</span>
+              <p class="sr-only" id="candStatus" aria-live="polite"></p>
+            </article>
+            <div class="cand-ghost cand-ghost--1" aria-hidden="true"></div>
+            <div class="cand-ghost cand-ghost--2" aria-hidden="true"></div>
+          </div>
+
+          <div class="features">
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2h6V3M8 11h8M8 15h5"/></svg></span>
+              <h4>Generated interview kits</h4>
+              <p>Every candidate comes with a ready-to-use interview kit built around their specific background and the role you are hiring for. You walk in prepared.</p>
+            </article>
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+              <h4>Video &amp; questionnaires</h4>
+              <p>Screen candidates with video responses and custom questionnaires without sending them to a third-party platform. Everything stays in one place.</p>
+            </article>
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 11v5M9.5 13.5h5"/></svg></span>
+              <h4>Post Open Roles</h4>
+              <p>Post a role once and reach candidates who are already verified, already searching, and already expecting to hear from employers on W360.</p>
+            </article>
+            <article class="tile feat" data-reveal>
+              <span class="feat__icon feat__icon--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <h4>Recruiter Marketplace</h4>
+              <p>When you need more firepower, tap a vetted network of W360 recruiters who already know the platform and the candidate pool.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TRUST FOUNDATION ========== -->
+    <section class="section" id="trust">
+      <div class="container trust">
+        <div class="trust__copy" data-reveal>
+          <span class="tag"><i class="tag__spark">✦</i> Trust Foundation</span>
+          <span class="eyebrow-sub">Medallion Badging</span>
+          <h2 class="h2">A trust signal that compounds over time</h2>
+          <p class="lead">Candidates who pass multiple employer screenings earn a medallion badge - a visible, growing signal of proven quality.</p>
+          <div class="trust__stats">
+            <div><b>3+</b><span>Screenings to earn</span></div>
+            <div><b>Visible</b><span>On every profile</span></div>
+            <div><b>Grows</b><span>Stronger over time</span></div>
+          </div>
+        </div>
+
+        <article class="tile profile" data-reveal>
+          <svg class="tile__rings" data-parallax="-0.06" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="200" cy="120" r="110"/><circle cx="200" cy="120" r="170"/><circle cx="200" cy="120" r="230"/>
+          </svg>
+          <div class="medal">
+            <svg viewBox="0 0 120 140" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#f2b73c"/><stop offset="1" stop-color="#c47f12"/>
+                </linearGradient>
+              </defs>
+              <path d="M38 78 26 134l34-16 34 16-12-56z" fill="#2e3192"/>
+              <path d="M60 118 26 134l12-56h44l12 56z" fill="#23266f" opacity=".5"/>
+              <circle cx="60" cy="56" r="46" fill="url(#gold)"/>
+              <circle cx="60" cy="56" r="36" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+              <path d="m60 34 6.5 13.2 14.5 2.1-10.5 10.2 2.5 14.5L60 67.2 47 74l2.5-14.5L39 49.3l14.5-2.1z" fill="#fff"/>
+            </svg>
+            <span class="medal__shine"></span>
+          </div>
+          <span class="profile__badge">Gold Candidate</span>
+          <div class="profile__who">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=96&h=96&q=80" alt="" />
+            <div><strong>Maya Chen</strong><span>Senior Frontend Engineer</span></div>
+          </div>
+          <ul class="checks">
+            <li><span>Cognitive ability screening</span><b><i>✓</i>Passed</b></li>
+            <li><span>Critical thinking skills test</span><b><i>✓</i>Passed</b></li>
+            <li><span>Behavioral fit assessment</span><b><i>✓</i>Passed</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== AFRICA RISING ========== -->
+    <section class="africa" id="africa" aria-labelledby="africa-title">
+      <svg class="africa__rings" data-parallax="-0.12" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="300" cy="400" r="460"/><circle cx="300" cy="400" r="340"/><circle cx="1150" cy="-60" r="240"/>
+      </svg>
+      <div class="container africa__inner">
+
+        <div class="africa__hero">
+          <div class="africa__map" data-reveal aria-hidden="true">
+            <svg viewBox="0 0 400 480">
+              <path class="africa__land" pathLength="1" d="M78,16 L106,16 L125,9 L164,6 L169,8 L163,28 L180,34 L212,50 L217,40 L239,40 L271,43 L284,45 L285,53 L298,91 L310,120 L320,146 L342,164 L342,170 L352,178 L386,169 L386,178 L374,206 L366,219 L354,232 L333,256 L324,270 L321,288 L328,312 L329,338 L308,360 L297,372 L301,398 L285,411 L277,436 L260,456 L247,462 L217,468 L209,464 L206,453 L198,428 L188,391 L173,355 L182,325 L176,283 L160,248 L162,220 L153,216 L142,217 L128,204 L104,211 L88,212 L69,217 L51,205 L38,190 L28,174 L15,151 L20,120 L17,110 L28,88 L39,69 L55,56 L57,43 L72,27 Z"/>
+              <path class="africa__land" pathLength="1" d="M375,322 L382,344 L363,405 L347,405 L343,386 L348,350 L363,344 Z"/>
+              <g class="africa__cities">
+                <g class="city" style="--i: 0"><circle class="city__ring" cx="108" cy="207" r="5"/><circle class="city__dot" cx="108" cy="207" r="4.5"/><text x="100" y="230" text-anchor="end">Accra</text></g>
+                <g class="city" style="--i: 1"><circle class="city__ring" cx="130" cy="200" r="5"/><circle class="city__dot" cx="130" cy="200" r="4.5"/><text x="139" y="193">Lagos</text></g>
+                <g class="city" style="--i: 2"><circle class="city__ring" cx="278" cy="53" r="5"/><circle class="city__dot" cx="278" cy="53" r="4.5"/><text x="268" y="57" text-anchor="end">Cairo</text></g>
+                <g class="city" style="--i: 3"><circle class="city__ring" cx="308" cy="253" r="5"/><circle class="city__dot" cx="308" cy="253" r="4.5"/><text x="298" y="257" text-anchor="end">Nairobi</text></g>
+                <g class="city" style="--i: 4"><circle class="city__ring" cx="260" cy="412" r="5"/><circle class="city__dot" cx="260" cy="412" r="4.5"/><text x="250" y="416" text-anchor="end">Johannesburg</text></g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="africa__copy" data-reveal>
+            <span class="tag tag--dark"><i class="tag__spark">✦</i> Africa Rising</span>
+            <h2 class="h2" id="africa-title">The world's next great <br/><span class="africa__accent">talent market</span> <br/>is already here.</h2>
+            <p class="africa__lead">
+              Africa is not an emerging opportunity. It is the workforce of the next century,
+              already skilled, already ambitious, and until now largely invisible to global employers.
+              Workaholic360 is building the infrastructure to change that.
+            </p>
+
+            <div class="africa__stat">
+              <b class="africa__num" data-count="75" data-suffix="%">75%</b>
+              <span class="africa__label">of all new global workers by 2050 will come from Africa</span>
+              <span class="africa__source">World Bank, 2025 · <a href="https://www.worldbank.org/en/news/press-release/2025/10/07/sub-saharan-africa-maintains-resilient-growth-but-faces-urgent-jobs-challenge" target="_blank" rel="noopener noreferrer">Source</a></span>
+              <span class="africa__fact">By 2050, <strong>1 in 3</strong> working-age people on earth will be African · <a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_cpd57_egm_session_ii-sinha.pdf" target="_blank" rel="noopener noreferrer">UN DESA</a></span>
+            </div>
+
+            <p class="africa__note">
+              As Asia's working-age population contracts by over 200 million, Africa adds 625 million.
+              The employers who move now will have a structural hiring advantage that compounds for decades.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="africa__subhead" data-reveal>What we are building</h3>
+        <ul class="africa__pillars">
+          <li class="africa__pillar" data-reveal>
+            <h4><span class="africa__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg></span><span>Global reach, African roots</span></h4>
+            <p>Workaholic360 is a globally distributed platform built with Africa positioned at the core, not the periphery. Employers in New York, London, Toronto, and Dubai can discover, evaluate, and hire African professionals through a single, modern interface.</p>
+          </li>
+          <li class="africa__pillar" data-reveal>
+            <h4><span class="africa__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Infrastructure for talent visibility</span></h4>
+            <p>Most African professionals are not underskilled. They are undersurfaced. Apply360 gives candidates the tools to present themselves at their full professional weight: AI-assisted applications, verified profiles, and direct pathways to employers who are actively looking.</p>
+          </li>
+          <li class="africa__pillar" data-reveal>
+            <h4><span class="africa__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>A proven engine, not a promise</span></h4>
+            <p>Before the platform, we built the proof. Our headhunting team is actively sourcing, running candidates to final rounds, and closing placements today. One confirmed hire at $46,000 in earned compensation. The infrastructure we are building is what scales that engine.</p>
+          </li>
+        </ul>
+
+        <div class="africa__infra">
+          <div class="africa__infra-head" data-reveal>
+            <h3>Built on real <br/><span class="africa__accent">infrastructure.</span></h3>
+            <p>Connecting talent to opportunity is not enough. We are building the systems underneath that make it reliable — for candidates, for employers, and for the long-term credibility of African professionals on the global stage.</p>
+          </div>
+          <ul class="africa__nodes">
+            <li class="africa__node" data-reveal>
+              <span class="africa__kicker">01 — Access</span>
+              <h4>Tech Hubs &amp; Physical Access</h4>
+              <p>Partnerships with tech hubs across Africa give candidates access to stable internet, reliable power, and a professional working environment — removing the barriers that have historically disqualified talented people from remote work.</p>
+            </li>
+            <li class="africa__node" data-reveal>
+              <span class="africa__kicker">02 — Trust</span>
+              <h4>Rigorous Central Vetting</h4>
+              <p>A centralized verification system — background checks, identity confirmation, skills validation — gives employers the confidence to hire without hesitation. Every candidate on Hire360 carries a trust score they earned.</p>
+            </li>
+            <li class="africa__node" data-reveal>
+              <span class="africa__kicker">03 — Pipeline</span>
+              <h4>Training-to-Placement Pathways</h4>
+              <p>Direct partnerships with training institutes and certification programs feed qualified graduates straight into the W360 talent pool. The path from learning to earning runs through one system.</p>
+            </li>
+            <li class="africa__node" data-reveal>
+              <span class="africa__kicker">04 — Payment</span>
+              <h4>Cross-Border Payment Rails</h4>
+              <p>Friction-free payment infrastructure ensures African professionals get paid on time, in their preferred currency, without the complexity that has long made cross-border hiring feel impractical for smaller employers.</p>
+            </li>
+            <li class="africa__node" data-reveal>
+              <span class="africa__kicker">05 — Signal</span>
+              <h4>Verified Trust Badges</h4>
+              <p>A W360 verified badge on a candidate profile communicates everything a hiring manager in London or Toronto needs to know before they read a single line of a resume. Trust is visible before the conversation starts.</p>
+            </li>
+            <li class="africa__node" data-reveal>
+              <span class="africa__kicker">06 — Retention</span>
+              <h4>Post-Placement Support</h4>
+              <p>Our responsibility does not end at the hire. Ongoing support for placed candidates means lower churn, stronger employer loyalty, and a platform that compounds in value with every successful placement.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="africa__close" data-reveal>
+          <blockquote>“Every generation has a talent market that the world underestimated. Africa in 2026 is that market.”</blockquote>
+          <div class="africa__close-copy">
+            <p>Workaholic360 is not built for one country. It is built for the moment when the world finally recognizes what Africa's workforce represents: the largest, youngest, fastest-growing professional talent base on earth. We are positioning employers to be early.</p>
+            <a href="#join" class="btn btn--light btn--arrow">Join the Community
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section section--tint" id="faq">
+      <div class="container faq">
+        <div class="faq__intro" data-reveal>
+          <span class="tag"><i class="tag__spark">✦</i> FAQ</span>
+          <h2 class="h2">Everything you need to know about the First 100.</h2>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details open>
+            <summary><span>01</span>What is the W360 First 100 Community?</summary>
+            <p>We are building W360 in the open and we want 100 people in the room while we do it: fifty candidates and fifty hiring professionals. The First 100 will take W360 from prototype to market with us.</p>
+          </details>
+          <details>
+            <summary><span>02</span>Is there a cost to join?</summary>
+            <p>No. Founding members get 6 months free, and active builders earn lifetime access.</p>
+          </details>
+          <details>
+            <summary><span>03</span>What's the difference between candidate and employer spots?</summary>
+            <p>Candidate spots are for job seekers: W360 surfaces matched roles, tailors your applications and has a real human check each one before it goes out. Employer spots are for hiring professionals: access a unified network of qualified talent, screen with pre-recorded videos and tailored assessments, and manage your shortlist in one ecosystem.</p>
+          </details>
+          <details>
+            <summary><span>04</span>What am I expected to do as a founding member?</summary>
+            <p>Use the product early, test new features and periodically share feedback as W360 is developed. Your input directly shapes what gets built next.</p>
+          </details>
+          <details>
+            <summary><span>05</span>What if my side (50 spots) is full?</summary>
+            <p>Sign up anyway and we'll add you to the waitlist. We'll let you know as soon as a founding spot opens.</p>
+          </details>
+          <details>
+            <summary><span>06</span>What happens after I sign up?</summary>
+            <p>We'll review your details and reach out by email about founding access. No spam: we'll only contact you about the First 100.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== JOIN ========== -->
+    <section class="join-wrap" id="join">
+      <div class="container">
+        <div class="join">
+          <svg class="join__rings" data-parallax="-0.1" viewBox="0 0 1100 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="160" cy="720" r="460"/><circle cx="160" cy="720" r="350"/><circle cx="160" cy="720" r="240"/>
+          </svg>
+
+          <div class="join__copy" data-reveal>
+            <span class="tag tag--dark"><i class="tag__spark">✦</i> Don't miss your spot</span>
+            <h2>Ready to join the First 100?</h2>
+            <p>Join as a candidate or hiring professional</p>
+            <ul class="join__perks">
+              <li>6 months free</li>
+              <li>Active builders earn lifetime access</li>
+              <li>Founding member badge</li>
+            </ul>
+          </div>
+
+          <div class="form-card" data-reveal>
+            <div class="seg" role="tablist" aria-label="Join as">
+              <button role="tab" aria-selected="true" class="is-active" data-tab="candidate">Candidate</button>
+              <button role="tab" aria-selected="false" data-tab="employer">Employer</button>
+              <span class="seg__thumb" aria-hidden="true"></span>
+            </div>
+
+            <h3 class="form-card__title">Tell Us about Yourself</h3>
+
+            <!-- Candidate form -->
+            <form class="form is-active" data-form="candidate" data-step="1" novalidate>
+              <ol class="stepper" aria-label="Progress">
+                <li class="is-current"><span>1</span>About you</li>
+                <li><span>2</span>Background</li>
+                <li><span>3</span>Why W360</li>
+              </ol>
+
+              <fieldset class="step is-active" data-step="1">
+                <legend class="sr-only">About you</legend>
+                <div class="field"><label for="c-first">First name</label><input id="c-first" name="first_name" placeholder="Jane" autocomplete="given-name" required /></div>
+                <div class="field"><label for="c-last">Last name</label><input id="c-last" name="last_name" placeholder="Doe" autocomplete="family-name" required /></div>
+                <div class="field field--full"><label for="c-email">Email</label><input id="c-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required /></div>
+                <div class="field field--full"><label for="c-phone">Phone number</label><input id="c-phone" name="phone" type="tel" placeholder="+1 555 555 5555" autocomplete="tel" /></div>
+              </fieldset>
+
+              <fieldset class="step" data-step="2">
+                <legend class="sr-only">Background</legend>
+                <div class="field field--full"><label for="c-country">In what country do you currently reside?</label><input id="c-country" name="country" placeholder="Country" autocomplete="country-name" required /></div>
+                <div class="field">
+                  <label for="c-employment">Current employment status</label>
+                  <select id="c-employment" name="employment_status" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option>Employed full-time</option>
+                    <option>Employed part-time</option>
+                    <option>Self-employed / Freelance</option>
+                    <option>Unemployed</option>
+                    <option>Student</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-search">Job search status</label>
+                  <select id="c-search" name="search_status" required>
+                    <option value="" disabled selected>Select your status</option>
+                    <option>Actively looking</option>
+                    <option>Open to opportunities</option>
+                    <option>Not looking right now</option>
+                  </select>
+                </div>
+                <div class="field field--full"><label for="c-linkedin">LinkedIn profile URL <em>(optional)</em></label><input id="c-linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/you" /></div>
+                <div class="field field--full">
+                  <span class="field__label">Are you currently on a visa that requires sponsorship?</span>
+                  <div class="radios">
+                    <label><input type="radio" name="visa" value="no" checked /><span>No</span></label>
+                    <label><input type="radio" name="visa" value="yes" /><span>Yes</span></label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="step" data-step="3">
+                <legend class="sr-only">Why W360</legend>
+                <div class="field field--full"><label for="c-why">Why are you interested in joining the W360 First 100?</label><textarea id="c-why" name="why" rows="4" placeholder="Tell us what draws you to the First 100..."></textarea></div>
+                <label class="check field--full"><input type="checkbox" name="feedback_opt_in" required /><span>I am willing to test new features and periodically provide feedback as W360 is developed</span></label>
+              </fieldset>
+
+              <div class="form__nav">
+                <button type="button" class="btn btn--ghost form__back" data-prev>Back</button>
+                <button type="button" class="btn btn--primary btn--arrow form__next" data-next>Continue
+                  <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button type="submit" class="btn btn--primary btn--arrow form__go">Join Now
+                  <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="form__note">6 months free. Active builders earn lifetime access.</p>
+              <p class="form__fine">No spam. We'll only contact you about founding access.</p>
+            </form>
+
+            <!-- Employer form -->
+            <form class="form" data-form="employer" data-step="1" novalidate>
+              <ol class="stepper" aria-label="Progress">
+                <li class="is-current"><span>1</span>About you</li>
+                <li><span>2</span>Company</li>
+                <li><span>3</span>Why W360</li>
+              </ol>
+
+              <fieldset class="step is-active" data-step="1">
+                <legend class="sr-only">About you</legend>
+                <div class="field"><label for="e-first">First name</label><input id="e-first" name="first_name" placeholder="Jane" autocomplete="given-name" required /></div>
+                <div class="field"><label for="e-last">Last name</label><input id="e-last" name="last_name" placeholder="Doe" autocomplete="family-name" required /></div>
+                <div class="field field--full"><label for="e-email">Work email</label><input id="e-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required /></div>
+                <div class="field field--full"><label for="e-phone">Phone number</label><input id="e-phone" name="phone" type="tel" placeholder="+1 555 555 5555" autocomplete="tel" /></div>
+              </fieldset>
+
+              <fieldset class="step" data-step="2">
+                <legend class="sr-only">Company</legend>
+                <div class="field"><label for="e-company">Company name</label><input id="e-company" name="company" placeholder="Company" autocomplete="organization" required /></div>
+                <div class="field"><label for="e-role">Your role</label><input id="e-role" name="role" placeholder="e.g. Talent Acquisition Lead" autocomplete="organization-title" required /></div>
+                <div class="field">
+                  <label for="e-size">Company size</label>
+                  <select id="e-size" name="company_size" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option>1–10</option><option>11–50</option><option>51–200</option><option>201–1,000</option><option>1,000+</option>
+                  </select>
+                </div>
+                <div class="field"><label for="e-country">Country</label><input id="e-country" name="country" placeholder="Country" autocomplete="country-name" required /></div>
+                <div class="field field--full"><label for="e-linkedin">Company website or LinkedIn <em>(optional)</em></label><input id="e-linkedin" name="website" type="url" placeholder="https://company.com" /></div>
+              </fieldset>
+
+              <fieldset class="step" data-step="3">
+                <legend class="sr-only">Why W360</legend>
+                <div class="field field--full"><label for="e-why">Why are you interested in joining the W360 First 100?</label><textarea id="e-why" name="why" rows="4" placeholder="Tell us what draws you to the First 100..."></textarea></div>
+                <label class="check field--full"><input type="checkbox" name="feedback_opt_in" required /><span>I am willing to test new features and periodically provide feedback as W360 is developed</span></label>
+              </fieldset>
+
+              <div class="form__nav">
+                <button type="button" class="btn btn--ghost form__back" data-prev>Back</button>
+                <button type="button" class="btn btn--primary btn--arrow form__next" data-next>Continue
+                  <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button type="submit" class="btn btn--primary btn--arrow form__go">Join Now
+                  <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <p class="form__note">6 months free. Active builders earn lifetime access.</p>
+              <p class="form__fine">No spam. We'll only contact you about founding access.</p>
+            </form>
+
+            <div class="form-done" hidden>
+              <span class="form-done__icon">✓</span>
+              <h3>You're in the queue, <span data-name>friend</span>!</h3>
+              <p>Thanks for applying to the First 100. We'll be in touch about founding access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="W360-logo.svg" alt="W360" height="34" />
+          <p>The employment ecosystem built on the proven foundation of We Apply, You Chill.</p>
+        </div>
+        <div class="footer__cols">
+          <div><h4>Ecosystem</h4><a href="#first100">First 100</a><a href="#apply">Apply</a><a href="#hire">Hire</a><a href="#flywheel">Flywheel</a></div>
+          <div><h4>Learn more</h4><a href="#faq">FAQ</a><a href="#join">Join now</a></div>
+          <div class="footer__connect"><h4>Connect with us</h4>
+          <ul class="social" aria-label="W360 on social media">
+              <li><a href="https://www.facebook.com/share/1HhSAeG7mK/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="W360 on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+              </a></li>
+              <li><a href="https://www.linkedin.com/company/workaholic-360/" target="_blank" rel="noopener noreferrer" aria-label="W360 on LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a></li>
+              <li><a href="https://www.tiktok.com/@workaholic360.com?_r=1&amp;_t=ZT-9Ap5quty7Bu" target="_blank" rel="noopener noreferrer" aria-label="W360 on TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              </a></li>
+              <li><a href="https://www.threads.com/@workaholic360?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" aria-label="W360 on Threads">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+              </a></li>
+              <li><a href="https://x.com/workaholic_360?s=11" target="_blank" rel="noopener noreferrer" aria-label="W360 on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+              </a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Workaholic360. All rights reserved. · <button type="button" class="footer__link" data-cookie-settings>Cookie settings</button></span>
+        <span class="footer__tagline">The 360° Employment Ecosystem</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== COOKIE CONSENT ========== -->
+  <section class="cookie" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+    <div class="cookie__head">
+      <span class="cookie__icon" aria-hidden="true">
+        <img src="assets/cookies.svg" alt="" width="28" height="28" />
+      </span>
+      <h2 id="cookie-title">We value your privacy</h2>
+    </div>
+    <p id="cookie-desc" class="cookie__text">
+      We use cookies to keep W360 working, understand how the site is used and improve your experience.
+      You can accept all, reject non-essential cookies, or choose what to allow. <a href="#">Read our Cookie Policy</a>.
+    </p>
+
+    <div class="cookie__prefs" id="cookiePrefs" hidden>
+      <label class="pref">
+        <span class="pref__text"><strong>Necessary</strong><small>Required for the site to work, like security and remembering this choice.</small></span>
+        <span class="toggle-sw is-locked"><input type="checkbox" checked disabled /><i></i></span>
+      </label>
+      <label class="pref">
+        <span class="pref__text"><strong>Analytics</strong><small>Helps us understand how visitors use the site so we can improve it.</small></span>
+        <span class="toggle-sw"><input type="checkbox" name="analytics" /><i></i></span>
+      </label>
+      <label class="pref">
+        <span class="pref__text"><strong>Marketing</strong><small>Used to show relevant W360 updates and measure campaigns.</small></span>
+        <span class="toggle-sw"><input type="checkbox" name="marketing" /><i></i></span>
+      </label>
+    </div>
+
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--primary btn--sm" data-cookie="accept">Accept all</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-cookie="reject">Reject non-essential</button>
+      <button type="button" class="cookie__link" data-cookie="customize" aria-expanded="false" aria-controls="cookiePrefs">Customize</button>
+      <button type="button" class="btn btn--primary btn--sm" data-cookie="save" hidden>Save my choices</button>
+    </div>
+  </section>
+
+  <a href="#" class="to-top" aria-label="Back to top">
+    <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" pathLength="1" />
+      <circle class="to-top__bar" cx="24" cy="24" r="22" pathLength="1" />
+    </svg>
+    <svg class="to-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

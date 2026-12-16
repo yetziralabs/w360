@@ -1,0 +1,805 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Africa Rising Section</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+  /*
+    Layout: full-bleed dark section, continent SVG left / stat + copy right,
+    dissolving into a 3-pillar grid. One animated counter. One drawn continent.
+    Brand: W360 orange (#F97316) as the single accent on near-black.
+  */
+
+  :root {
+    --bg:        #0A0A0B;
+    --bg-raised:  #111113;
+    --border:    #222226;
+    --fg:        #F5F4F0;
+    --fg-muted:  #8A8882;
+    --fg-faint:  #3A3A3E;
+    --accent:    #F97316;
+    --accent-warm: #FBBF24;
+    --accent-glow: rgba(249,115,22,0.15);
+    color-scheme: dark;
+  }
+
+  /* This section is intentionally single-theme: dark-only, by design */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* SECTION WRAPPER */
+  .africa-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 120px 100px;
+  }
+
+  /* Subtle radial glow behind continent */
+  .africa-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 30% 50%, rgba(249,115,22,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .section-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* EYEBROW */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 48px;
+  }
+
+  .eyebrow-line {
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  /* HERO ROW: continent + stat block */
+  .hero-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 96px;
+  }
+
+  /* CONTINENT SVG */
+  .continent-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .continent-wrap svg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 0 40px rgba(249,115,22,0.12));
+  }
+
+  /* Animated fill path */
+  .continent-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    transition: stroke-dashoffset 2.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .continent-glow {
+    fill: rgba(249,115,22,0.06);
+    opacity: 0;
+    transition: opacity 1.2s ease 1.8s;
+  }
+
+  .africa-section.in-view .continent-fill {
+    stroke-dashoffset: 0;
+  }
+
+  .africa-section.in-view .continent-glow {
+    opacity: 1;
+  }
+
+  /* Pulsing dots on continent */
+  .city-dot {
+    fill: var(--accent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .africa-section.in-view .city-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  .africa-section.in-view .city-dot:nth-child(1) { opacity: 1; transition-delay: 2.2s; animation-delay: 0s; }
+  .africa-section.in-view .city-dot:nth-child(2) { opacity: 1; transition-delay: 2.5s; animation-delay: 0.4s; }
+  .africa-section.in-view .city-dot:nth-child(3) { opacity: 1; transition-delay: 2.8s; animation-delay: 0.8s; }
+  .africa-section.in-view .city-dot:nth-child(4) { opacity: 1; transition-delay: 3.1s; animation-delay: 1.2s; }
+  .africa-section.in-view .city-dot:nth-child(5) { opacity: 1; transition-delay: 3.4s; animation-delay: 1.6s; }
+
+  @keyframes pulse-dot {
+    0%, 100% { r: 4; opacity: 0.9; }
+    50% { r: 6; opacity: 0.5; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .continent-fill { stroke-dashoffset: 0; transition: none; }
+    .continent-glow { opacity: 1; transition: none; }
+    .city-dot { opacity: 1 !important; animation: none !important; }
+  }
+
+  /* STAT BLOCK */
+  .stat-block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stat-block h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .headline-accent {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-warm) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline;
+  }
+
+  .stat-block p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--fg-muted);
+    max-width: 52ch;
+  }
+
+  /* BIG STAT */
+  .big-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .stat-source {
+    font-size: 11px;
+    color: var(--fg-faint);
+    margin-top: 6px;
+  }
+
+  .stat-source a {
+    color: var(--fg-faint);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* DIVIDER TEXT */
+  .section-divider {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    text-align: center;
+    position: relative;
+    margin-bottom: 64px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* THREE PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .pillar {
+    background: var(--bg-raised);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .africa-section.in-view .pillar:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.1s; }
+  .africa-section.in-view .pillar:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.25s; }
+  .africa-section.in-view .pillar:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.4s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pillar { opacity: 1; transform: none; transition: none; }
+  }
+
+  .pillar-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pillar-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pillar h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .pillar p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--fg-muted);
+    min-width: 0;
+  }
+
+  .pillar-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(249,115,22,0.3);
+    padding: 3px 8px;
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  /* INFRASTRUCTURE LAYER */
+  .infra-section {
+    margin-top: 80px;
+    padding-top: 64px;
+    border-top: 1px solid var(--border);
+  }
+
+  .infra-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+
+  .infra-header h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .infra-header p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--fg-muted);
+  }
+
+  .infra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .infra-node {
+    background: var(--bg);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .africa-section.in-view .infra-node:nth-child(1) { opacity:1; transform:none; transition-delay:0.05s; }
+  .africa-section.in-view .infra-node:nth-child(2) { opacity:1; transform:none; transition-delay:0.15s; }
+  .africa-section.in-view .infra-node:nth-child(3) { opacity:1; transform:none; transition-delay:0.25s; }
+  .africa-section.in-view .infra-node:nth-child(4) { opacity:1; transform:none; transition-delay:0.35s; }
+  .africa-section.in-view .infra-node:nth-child(5) { opacity:1; transform:none; transition-delay:0.45s; }
+  .africa-section.in-view .infra-node:nth-child(6) { opacity:1; transform:none; transition-delay:0.55s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .infra-node { opacity:1; transform:none; transition:none; }
+  }
+
+  .infra-node::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .infra-node:hover::before { transform: scaleX(1); }
+
+  .infra-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+  }
+
+  .infra-node h4 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fg);
+  }
+
+  .infra-node p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--fg-muted);
+    min-width: 0;
+  }
+
+  @media (max-width: 820px) {
+    .infra-header { grid-template-columns: 1fr; gap: 20px; }
+    .infra-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 540px) {
+    .infra-grid { grid-template-columns: 1fr; }
+  }
+
+  /* BOTTOM STATEMENT */
+  .bottom-statement {
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: end;
+  }
+
+  .bottom-statement blockquote {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--fg);
+    text-wrap: balance;
+    border-left: 2px solid var(--accent);
+    padding-left: 24px;
+  }
+
+  .bottom-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bottom-right p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--fg-muted);
+    min-width: 0;
+  }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: gap 0.2s ease;
+  }
+
+  .cta-link:hover { gap: 12px; }
+  .cta-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .cta-arrow {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+
+  .cta-link:hover .cta-arrow { transform: translateX(3px); }
+
+  /* RESPONSIVE */
+  @media (max-width: 820px) {
+    .hero-row {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .continent-wrap {
+      order: -1;
+    }
+
+    .continent-wrap svg {
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .bottom-statement {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .africa-section { padding-block: 80px 72px; }
+    .hero-row { margin-bottom: 64px; }
+    .pillar { padding: 28px 20px; }
+    .bottom-statement { margin-top: 56px; }
+  }
+</style>
+
+<section class="africa-section" id="africa-talent" aria-label="Africa Talent Market">
+  <div class="section-inner">
+
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      Africa Rising
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <!-- HERO ROW -->
+    <div class="hero-row">
+
+      <!-- CONTINENT SVG (simplified outline, drawn on scroll) -->
+      <div class="continent-wrap" aria-hidden="true">
+        <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+          <!-- Continent glow fill -->
+          <path class="continent-glow" d="M200,28 C222,28 252,34 268,48 C284,62 298,72 308,88 C320,106 328,122 330,140 C332,158 328,172 332,188 C336,204 342,218 340,236 C338,254 326,268 322,286 C318,302 320,318 314,334 C308,350 296,360 286,374 C276,390 268,406 254,420 C240,434 222,444 206,452 C192,460 176,462 162,456 C148,450 136,438 124,426 C112,414 100,400 92,384 C84,368 80,350 78,332 C76,314 80,296 78,278 C76,260 66,246 68,228 C70,210 80,196 82,178 C84,160 78,142 82,124 C86,108 96,94 108,80 C120,66 136,56 152,46 C168,36 184,28 200,28 Z"/>
+          <!-- Continent outline -->
+          <path class="continent-fill" d="
+            M200,28
+            C215,26 235,30 252,38
+            C268,46 280,58 292,72
+            C304,86 312,102 318,118
+            C324,134 326,150 328,166
+            C330,180 330,194 332,208
+            C334,222 338,234 338,248
+            C338,262 334,276 330,290
+            C326,304 320,316 316,330
+            C312,344 310,358 304,372
+            C298,386 288,398 278,410
+            C268,422 256,432 244,442
+            C232,452 218,458 204,460
+            C190,462 176,460 162,454
+            C148,448 136,438 124,426
+            C112,414 100,402 92,388
+            C84,374 80,358 78,342
+            C76,326 78,310 76,294
+            C74,278 68,264 68,248
+            C68,232 74,216 78,200
+            C82,184 84,168 84,152
+            C84,136 80,120 82,104
+            C84,90 92,78 102,66
+            C112,54 124,44 138,38
+            C152,32 168,28 184,26
+            Z
+          "/>
+          <!-- City pulse dots: Lagos, Nairobi, Cairo, Johannesburg, Accra -->
+          <circle class="city-dot" cx="164" cy="268" r="4"/>
+          <circle class="city-dot" cx="236" cy="270" r="4"/>
+          <circle class="city-dot" cx="218" cy="106" r="4"/>
+          <circle class="city-dot" cx="206" cy="380" r="4"/>
+          <circle class="city-dot" cx="148" cy="252" r="4"/>
+        </svg>
+      </div>
+
+      <!-- STAT + HEADLINE -->
+      <div class="stat-block">
+        <h2>
+          The world's next great<br>
+          <span class="headline-accent">talent market</span><br>
+          is already here.
+        </h2>
+
+        <p>
+          Africa is not an emerging opportunity. It is the workforce of the next century,
+          already skilled, already ambitious, and until now largely invisible to global employers.
+          Workaholic360 is building the infrastructure to change that.
+        </p>
+
+        <div class="big-stat">
+          <div class="stat-number" id="stat-counter" data-target="75">0%</div>
+          <div class="stat-label">of all new global workers by 2050 will come from Africa</div>
+          <div class="stat-source">
+            World Bank, 2025 &nbsp;&middot;&nbsp;
+            <a href="https://www.worldbank.org/en/news/press-release/2025/10/07/sub-saharan-africa-maintains-resilient-growth-but-faces-urgent-jobs-challenge" target="_blank" rel="noopener">Source</a>
+          </div>
+          <div class="stat-source" style="margin-top:10px; color: var(--fg-muted); font-size:12px;">
+            By 2050, <strong style="color:var(--fg)">1 in 3</strong> working-age people on earth will be African &nbsp;&middot;&nbsp;
+            <a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_cpd57_egm_session_ii-sinha.pdf" target="_blank" rel="noopener">UN DESA</a>
+          </div>
+        </div>
+
+        <p style="font-size:14px; color: var(--fg-muted);">
+          As Asia's working-age population contracts by over 200 million, Africa adds 625 million.
+          The employers who move now will have a structural hiring advantage that compounds for decades.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider" aria-hidden="true">What we are building</div>
+
+    <!-- THREE PILLARS -->
+    <div class="pillars" role="list">
+
+      <div class="pillar" role="listitem">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg>
+        </div>
+        <h3>Global reach, African roots</h3>
+        <p>
+          Workaholic360 is a globally distributed platform built with Africa positioned at the core,
+          not the periphery. Employers in New York, London, Toronto, and Dubai can discover, evaluate,
+          and hire African professionals through a single, modern interface.
+        </p>
+        <span class="pillar-tag">Hire360</span>
+      </div>
+
+      <div class="pillar" role="listitem">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Infrastructure for talent visibility</h3>
+        <p>
+          Most African professionals are not underskilled. They are undersurfaced.
+          Apply360 gives candidates the tools to present themselves at their full professional weight:
+          AI-assisted applications, verified profiles, and direct pathways to employers who are actively looking.
+        </p>
+        <span class="pillar-tag">Apply360</span>
+      </div>
+
+      <div class="pillar" role="listitem">
+        <div class="pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>A proven engine, not a promise</h3>
+        <p>
+          Before the platform, we built the proof. Our headhunting team is actively sourcing,
+          running candidates to final rounds, and closing placements today. One confirmed hire at
+          $46,000 in earned compensation. The infrastructure we are building is what scales that engine.
+        </p>
+        <span class="pillar-tag">Hire360 Active</span>
+      </div>
+
+    </div>
+
+    <!-- INFRASTRUCTURE LAYER -->
+    <div class="infra-section">
+      <div class="infra-header">
+        <h2>Built on real<br><span class="headline-accent">infrastructure.</span></h2>
+        <p>
+          Connecting talent to opportunity is not enough. We are building the systems
+          underneath that make it reliable — for candidates, for employers, and for the
+          long-term credibility of African professionals on the global stage.
+        </p>
+      </div>
+
+      <div class="infra-grid" role="list">
+
+        <div class="infra-node" role="listitem">
+          <div class="infra-number">01 &mdash; Access</div>
+          <h4>Tech Hubs &amp; Physical Access</h4>
+          <p>Partnerships with tech hubs across Africa give candidates access to stable internet, reliable power, and a professional working environment — removing the barriers that have historically disqualified talented people from remote work.</p>
+        </div>
+
+        <div class="infra-node" role="listitem">
+          <div class="infra-number">02 &mdash; Trust</div>
+          <h4>Rigorous Central Vetting</h4>
+          <p>A centralized verification system — background checks, identity confirmation, skills validation — gives employers the confidence to hire without hesitation. Every candidate on Hire360 carries a trust score they earned.</p>
+        </div>
+
+        <div class="infra-node" role="listitem">
+          <div class="infra-number">03 &mdash; Pipeline</div>
+          <h4>Training-to-Placement Pathways</h4>
+          <p>Direct partnerships with training institutes and certification programs feed qualified graduates straight into the W360 talent pool. The path from learning to earning runs through one system.</p>
+        </div>
+
+        <div class="infra-node" role="listitem">
+          <div class="infra-number">04 &mdash; Payment</div>
+          <h4>Cross-Border Payment Rails</h4>
+          <p>Friction-free payment infrastructure ensures African professionals get paid on time, in their preferred currency, without the complexity that has long made cross-border hiring feel impractical for smaller employers.</p>
+        </div>
+
+        <div class="infra-node" role="listitem">
+          <div class="infra-number">05 &mdash; Signal</div>
+          <h4>Verified Trust Badges</h4>
+          <p>A W360 verified badge on a candidate profile communicates everything a hiring manager in London or Toronto needs to know before they read a single line of a resume. Trust is visible before the conversation starts.</p>
+        </div>
+
+        <div class="infra-node" role="listitem">
+          <div class="infra-number">06 &mdash; Retention</div>
+          <h4>Post-Placement Support</h4>
+          <p>Our responsibility does not end at the hire. Ongoing support for placed candidates means lower churn, stronger employer loyalty, and a platform that compounds in value with every successful placement.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BOTTOM STATEMENT -->
+    <div class="bottom-statement">
+      <blockquote>
+        "Every generation has a talent market that the world underestimated.
+        Africa in 2026 is that market."
+      </blockquote>
+
+      <div class="bottom-right">
+        <p>
+          Workaholic360 is not built for one country. It is built for the moment when the world
+          finally recognizes what Africa's workforce represents: the largest, youngest, fastest-growing
+          professional talent base on earth. We are positioning employers to be early.
+        </p>
+        <a class="cta-link" href="https://workaholic360.com/community" target="_blank" rel="noopener" aria-label="Join the Workaholic360 community">
+          Join the Community
+          <svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Intersection observer: triggers all animations when section enters viewport
+  const section = document.getElementById('africa-talent');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        section.classList.add('in-view');
+        animateCounter();
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.15 });
+
+  observer.observe(section);
+
+  // Trigger immediately if already in view (artifact loads at top)
+  if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
+    setTimeout(() => {
+      section.classList.add('in-view');
+      animateCounter();
+    }, 300);
+  }
+
+  // Animated counter: counts up to 75%
+  function animateCounter() {
+    const el = document.getElementById('stat-counter');
+    if (!el) return;
+
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 2000;
+    const start = performance.now();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      el.textContent = target + '%';
+      return;
+    }
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = current + '%';
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    // Delay slightly so the page is settled
+    setTimeout(() => requestAnimationFrame(step), 600);
+  }
+</script>
+
+</body></html>
