@@ -236,6 +236,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero__offer { margin: 22px 0 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
 .hero__offer strong { color: var(--primary); font-weight: 700; }
 .hero__ctas { display: flex; gap: 14px; margin-top: 32px; }
+/* Disabled hiring CTA with its "*Planned after launch" caption tucked right under it */
+.hero__ctas:has(.hero__later) { margin-bottom: 20px; } /* room for the absolutely-placed caption */
+.hero__later { position: relative; display: inline-flex; }
+.hero__later-note { position: absolute; top: calc(100% + 6px); left: 0; right: 0; text-align: center; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .hero__proof { margin: 28px 0 0; padding-top: 22px; max-width: 600px; border-top: 1px solid var(--line, rgba(46, 49, 146, .12)); font-size: 14.5px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
 .hero__proof strong { color: var(--primary); font-weight: 700; }
 
@@ -420,6 +424,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .aud__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .aud h3 { font-family: var(--font-display); font-weight: 500; font-size: 28px; letter-spacing: -.02em; }
 .aud p { margin: 12px 0 22px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.aud .aud__note { margin: -12px 0 22px; font-size: 12.5px; } /* footnote for the asterisks in the copy above */
 .spots {
   display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px;
   border-radius: 99px; background: var(--accent-100); color: #c2501a;
@@ -427,6 +432,14 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .spots i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: ping-dot 1.8s ease-out infinite; }
 @keyframes ping-dot { 0% { box-shadow: 0 0 0 0 rgba(243, 107, 36, .5); } 100% { box-shadow: 0 0 0 6px rgba(243, 107, 36, 0); } }
+/* Diagonal corner ribbon (clipped by the tile's overflow:hidden) */
+.ribbon {
+  position: absolute; top: 62px; right: -72px; z-index: 4; width: 300px;
+  padding: 9px 0; transform: rotate(45deg); text-align: center; pointer-events: none;
+  background: var(--accent); color: var(--ink);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
 .aud--navy { background: var(--primary-900) !important; color: #fff; }
 .aud--navy .aud__body { background: linear-gradient(180deg, transparent, var(--primary-900) 120px); }
 .aud--navy p { color: rgba(255, 255, 255, .72); }
@@ -748,6 +761,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .gets li { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--radius-lg); background: var(--surface-2); font-size: 16px; line-height: 1.45; color: var(--ink-2); }
 .gets__check { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-100); color: var(--accent); }
 .gets__check svg { width: 16px; height: 16px; }
+/* Footnote for the asterisk in the list: orange pill, bottom right */
+.gets__note { display: flex; justify-content: flex-end; margin: 14px 0 0; }
+.gets__note span { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 10px; background: var(--accent-100); color: #b04612; font-size: 12.5px; font-weight: 600; }
 
 /* ---------- Proof ---------- */
 .proof__head { display: flex; justify-content: center; }
@@ -1440,6 +1456,9 @@ h1, h2, h3, h4, p { margin: 0; }
   .hero__title br, .h2 br { display: none; }
   .hero__ctas { flex-direction: column; width: 100%; }
   .hero__ctas .btn { width: 100%; }
+  .hero__later { flex-direction: column; width: 100%; }
+  .hero__ctas:has(.hero__later) { margin-bottom: 0; }
+  .hero__later-note { position: static; margin-top: 6px; }
   .join__ctas { flex-direction: column; }
   .join__ctas .btn { width: 100%; }
   .hero__eyebrow { font-size: 13px; border-radius: 14px; }
