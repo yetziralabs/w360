@@ -483,6 +483,8 @@
   const forms = document.querySelectorAll(".form[data-form]");
   const done = document.querySelector(".form-done");
   const setTab = (name) => {
+    const tab = seg && seg.querySelector(`[data-tab="${name}"]`);
+    if (!tab || tab.disabled) name = "candidate"; // employer sign-up is planned after launch
     seg.dataset.active = name;
     tabs.forEach((t) => {
       const on = t.dataset.tab === name;
