@@ -39,6 +39,8 @@ Cursor-driven effects (tilt, `.tile` spotlight via `--mx/--my`) only bind under 
 
 **Hire360 candidate deck** (`#candCard`): one card element whose content is swapped from the `deck` array in `main.js` after each Pass/Shortlist (button, drag or flick), looping. The first deck entry must match the card's initial HTML. The match ring is CSS-only: `--t` (target score) set inline, registered `@property --n` animates 0→`--t` and drives both the ring offset and the counter number; it turns green at ≥90.
 
+**Problem pay slip** (`.shift-stage` in `#problem`): an unpaid pay slip listing the job-search chores from the approved copy. `data-mode="own|apply"` on the stage drives everything in CSS; paired values share a cell via `.swap`. JS flips it to `apply` once, 4s after it is 60% in view, unless the visitor presses the switch; no auto-flip under reduced motion. The only figure is $0.00: don't add hours or statistics without a source.
+
 **Sign-up stepper** (`#join`): two `<form class="form" data-form="candidate|employer" data-step="N">`, each with three `<fieldset class="step" data-step>`. CSS shows the active step and toggles Back/Continue/Join buttons off `form[data-step]`; JS validates only the current step (`checkValidity`, `.is-error` shake). **No backend** — submit shows `.form-done`; the `TODO` in the submit handler is where the real endpoint goes.
 
 **Cookie consent**: choice stored in `localStorage["w360-cookie-consent"]` as `{necessary, analytics, marketing, date, version}`; exposed as `window.w360Consent` and a `w360:consent` CustomEvent. Any future analytics/marketing script must gate on these. The "Cookie Policy" link is a placeholder (`#`).
