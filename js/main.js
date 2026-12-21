@@ -231,6 +231,39 @@
     resize();
   }
 
+  /* ---------- Problem: hand the pay slip over to Apply360 ----------
+     Plays the handover once, after the unpaid slip has had time to be read.
+     Any press on the switch cancels it, so it never fights the visitor. */
+  const stage = document.querySelector(".shift-stage");
+  if (stage) {
+    const shiftBtns = [...stage.querySelectorAll("[data-shift]")];
+    const setShift = (mode) => {
+      stage.classList.add("is-touched");
+      stage.dataset.mode = mode;
+      shiftBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shift === mode)));
+    };
+    let handover;
+    let shiftIO;
+    shiftBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        clearTimeout(handover);
+        if (shiftIO) shiftIO.disconnect();
+        setShift(b.dataset.shift);
+      })
+    );
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      shiftIO = new IntersectionObserver(([en]) => {
+        clearTimeout(handover);
+        if (!en.isIntersecting) return;
+        handover = setTimeout(() => {
+          shiftIO.disconnect();
+          setShift("apply");
+        }, 4000);
+      }, { threshold: 0.6 });
+      shiftIO.observe(stage);
+    }
+  }
+
   /* ---------- Africa map: only run the city ripples while it's on screen ---------- */
   const africaMap = document.querySelector(".africa__map");
   if (africaMap && "IntersectionObserver" in window) {

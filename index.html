@@ -127,7 +127,51 @@
       <div class="container problem__grid">
         <div class="problem__head" data-reveal>
           <span class="tag"><i class="tag__spark">✦</i> The problem</span>
-          <h2 class="h2">Job searching is full-time work that pays nothing.</h2>
+          <h2 class="h2">Job searching is <span class="nowrap">full-time</span> work that pays nothing.</h2>
+        </div>
+        <!-- Pay slip for the job search: [data-mode] on the stage flips it between the two shifts -->
+        <div class="shift-stage" data-reveal data-mode="own">
+          <div class="shift" role="group" aria-label="Who does the work">
+            <button type="button" data-shift="own" aria-pressed="true">On your own</button>
+            <button type="button" data-shift="apply" aria-pressed="false">With Apply360</button>
+            <span class="shift__thumb" aria-hidden="true"></span>
+          </div>
+          <div class="slip-wrap">
+            <div class="slip">
+              <div class="slip__top">
+                <h3>Pay slip</h3>
+                <p>Job seeker, full-time</p>
+              </div>
+              <div class="slip__cols" aria-hidden="true"><span>Work done</span><span class="swap" style="--i: 0"><span class="swap__own">Pay</span><span class="swap__apply">Status</span></span></div>
+              <ul class="slip__rows">
+                <li style="--i: 0">
+                  <span><span class="slip__task">Searching for open roles</span></span>
+                  <span class="swap"><span class="swap__own slip__pay">$0.00</span><span class="swap__apply slip__off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Off your plate</span></span>
+                </li>
+                <li style="--i: 1">
+                  <span><span class="slip__task">Reviewing job descriptions</span></span>
+                  <span class="swap"><span class="swap__own slip__pay">$0.00</span><span class="swap__apply slip__off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Off your plate</span></span>
+                </li>
+                <li style="--i: 2">
+                  <span><span class="slip__task">Researching companies</span></span>
+                  <span class="swap"><span class="swap__own slip__pay">$0.00</span><span class="swap__apply slip__off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Off your plate</span></span>
+                </li>
+                <li style="--i: 3">
+                  <span><span class="slip__task">Creating hiring portal accounts</span></span>
+                  <span class="swap"><span class="swap__own slip__pay">$0.00</span><span class="swap__apply slip__off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Off your plate</span></span>
+                </li>
+                <li style="--i: 4">
+                  <span><span class="slip__task">Filling out applications and forms</span></span>
+                  <span class="swap"><span class="swap__own slip__pay">$0.00</span><span class="swap__apply slip__off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Off your plate</span></span>
+                </li>
+              </ul>
+              <div class="slip__total">
+                <span class="swap swap--start"><span class="swap__own">You take home</span><span class="swap__apply">You focus on</span></span>
+                <span class="swap"><b class="swap__own slip__sum">$0.00</b><b class="swap__apply slip__focus">Interviews and offers</b></span>
+              </div>
+              <span class="slip__stamp" aria-hidden="true">Unpaid</span>
+            </div>
+          </div>
         </div>
         <div class="problem__body" data-reveal>
           <p class="problem__lead">The job search can consume hours every day: searching for open roles, reviewing job descriptions, researching companies, creating hiring portal accounts, and finally filling out applications and completing forms.</p>
@@ -201,7 +245,7 @@
           <article class="tile aud" data-reveal>
             <img class="aud__photo aud__photo--candidates" data-parallax="-0.08" src="assets/aud-candidates.jpg" alt="" />
             <div class="aud__body">
-              <div class="aud__top"><h3>Candidates</h3><span class="spots"><i></i>50 spots</span></div>
+              <div class="aud__top"><h3>Candidates</h3></div>
               <p>W360 surfaces matched roles, tailors your resume and cover letter, and submits with a real human checking every application before it goes out.<br/>Track every response, prep for every interview*, and get coaching* when you need it, from AI or a real person.</p>
               <p class="aud__note">*Planned after launch</p>
               <a href="#join" class="btn btn--primary btn--arrow btn--sm" data-join="candidate">Join as a candidate
@@ -214,7 +258,7 @@
             <span class="ribbon">Planned after launch</span>
             <img class="aud__photo" data-parallax="-0.08" src="assets/aud-hiring.jpg" alt="" />
             <div class="aud__body">
-              <div class="aud__top"><h3>Hiring Professionals</h3><span class="spots"><i></i>50 spots</span></div>
+              <div class="aud__top"><h3>Hiring Professionals</h3></div>
               <p>Access a unified network of qualified talent, explore robust candidate profiles with pre-screening videos, create tailored assessments, manage your shortlist, and connect directly with candidates, all from one ecosystem.</p>
               <button type="button" class="btn btn--light btn--sm" disabled aria-disabled="true" title="Planned after launch">Join as a hiring professional</button>
             </div>
@@ -544,15 +588,9 @@
             <h2>Ready to start applying strategically?</h2>
             <p>Join the First 100.</p>
             <ul class="join__perks">
-              <li>6 months free ($1,194 value)</li>
+              <li>6 months free ($1,194/month)</li>
               <li>Founding member badge</li>
             </ul>
-            <div class="join__ctas">
-              <a href="#join" class="btn btn--light btn--arrow" data-join="candidate">Join as a candidate
-                <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <button type="button" class="btn btn--outline-light" disabled aria-disabled="true" title="Planned after launch">Join as a hiring professional</button>
-            </div>
           </div>
 
           <div class="form-card" data-reveal>
@@ -629,7 +667,7 @@
                   <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
               </div>
-              <p class="form__note">6 months free ($1,194 value).</p>
+              <p class="form__note">6 months free ($1,194/month).</p>
               <p class="form__fine">No spam. We'll only contact you about founding access.</p>
             </form>
 
@@ -679,7 +717,7 @@
                   <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
               </div>
-              <p class="form__note">6 months free ($1,194 value).</p>
+              <p class="form__note">6 months free ($1,194/month).</p>
               <p class="form__fine">No spam. We'll only contact you about founding access.</p>
             </form>
 
