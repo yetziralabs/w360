@@ -224,7 +224,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero__eyebrow { height: auto; min-height: 34px; padding: 6px 14px; text-wrap: balance; background: var(--primary-100); border-color: var(--primary-100); color: var(--primary); font-weight: 500; }
 .hero__title {
   margin: 22px 0 0; max-width: 940px; text-wrap: balance;
-  font-family: var(--font-display); font-weight: 400;
+  font-family: var(--font-display); font-weight: 700; color: var(--primary);
   font-size: clamp(38px, 5.6vw, 64px);
   line-height: 1.1; letter-spacing: -.035em;
 }
