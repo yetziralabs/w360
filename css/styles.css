@@ -156,6 +156,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .nav.is-scrolled .nav__progress { opacity: 1; }
 
 /* ---------- Shared type ---------- */
+/* Headings are primary navy on light backgrounds; on dark panels they keep the panel's white.
+   Zero-specificity :where() so any component rule that sets a heading colour still wins. */
+:where(h1, h2, h3, h4) { color: var(--primary); }
+:where(.seats, .what__statement, .aud--navy, .benefit--seat, .fly, .africa, .join) :where(h1, h2, h3, h4) { color: inherit; }
+:where(.form-card) :where(h1, h2, h3, h4) { color: var(--primary); } /* white card inside the dark join panel */
 .tag {
   display: inline-flex; align-items: center; gap: 8px;
   height: 34px; padding: 0 14px;
@@ -226,7 +231,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero__eyebrow { height: auto; min-height: 34px; padding: 6px 14px; text-wrap: balance; background: var(--primary-100); border-color: var(--primary-100); color: var(--primary); font-weight: 500; }
 .hero__title {
   margin: 22px 0 0; max-width: 940px; text-wrap: balance;
-  font-family: var(--font-display); font-weight: 500;
+  font-family: var(--font-display); font-weight: 700; color: var(--primary);
   font-size: clamp(38px, 5.6vw, 64px);
   line-height: 1.1; letter-spacing: -.035em;
 }
