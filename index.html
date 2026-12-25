@@ -34,6 +34,8 @@
         <a href="#first100">First 100</a>
         <a href="#apply">Apply</a>
         <a href="#faq">FAQ</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
       </nav>
 
       <div class="nav__actions">
@@ -51,6 +53,8 @@
       <a href="#first100">First 100</a>
       <a href="#apply">Apply</a>
       <a href="#faq">FAQ</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
       <a href="#join" class="btn btn--primary">Join the First 100</a>
     </div>
   </header>
@@ -77,7 +81,6 @@
             </span>
           </div>
 
-          <p class="hero__proof" data-reveal>We landed <strong>350+ interviews</strong> with manual applications. Apply360 automates the process we already mastered.</p>
 
         </div>
 
@@ -86,13 +89,10 @@
           <div class="shot shot--wide" data-tilt>
             <img class="shot__img" data-parallax="-0.1" src="assets/hero-highfive.jpg" alt="A diverse team high-fiving around a meeting table" />
             <div class="hcard hcard--stat" data-parallax="0.08">
-              <div class="hcard__top">
-                <span>Interviews landed</span>
-                <button class="hcard__more" aria-label="More options"><i></i><i></i><i></i></button>
-              </div>
-              <div class="hcard__row">
-                <b class="hcard__num" data-count="350" data-suffix="+">350+</b>
-                <span class="hcard__chip">in 2026</span>
+              <span class="hcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+              <div class="hcard__body">
+                <p class="hcard__lead">We landed <strong><span data-count="350" data-suffix="+">350+</span> interviews</strong> with manual applications.</p>
+                <p class="hcard__sub">Apply360 automates the process we already mastered.</p>
               </div>
             </div>
           </div>
@@ -119,6 +119,21 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========== SEATS ========== -->
+    <!-- Live count comes from /api/seats (Circle); data-seats-filled is the hand-set fallback. JS fills the numbers and the bar -->
+    <section class="seats" aria-labelledby="seats-title" data-seats-total="100" data-seats-filled="18">
+      <div class="container seats__inner" data-reveal>
+        <div class="seats__intro">
+          <h2 class="seats__title" id="seats-title">First 100 founding seats</h2>
+          <div class="seats__bar" role="progressbar" aria-label="Seats filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18"><span></span></div>
+        </div>
+        <dl class="seats__stats">
+          <div><dt>Seats filled</dt><dd data-seats="filled">18</dd></div>
+          <div><dt>Seats remaining</dt><dd data-seats="remaining">82</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -445,7 +460,8 @@
               <div>
                 <span class="how__num">Step 3</span>
                 <h4>You prepare</h4>
-                <p>You choose how to prepare for interviews: with an AI agent, a peer that you choose, or a career coach from our marketplace.</p>
+                <p>You choose how to prepare for interviews: with an AI agent, a peer that you choose, or a career coach from our marketplace*</p>
+                <p class="how__note">*Planned after launch</p>
               </div>
             </li>
           </ol>
@@ -543,7 +559,7 @@
     </section>
 
     <!-- ========== FAQ ========== -->
-    <section class="section section--tint" id="faq">
+    <section class="section section--warm" id="faq">
       <div class="container faq">
         <div class="faq__intro" data-reveal>
           <span class="tag"><i class="tag__spark">✦</i> FAQ</span>
@@ -553,22 +569,26 @@
         <div class="faq__list" data-reveal>
           <details open>
             <summary><span>01</span>What is the First 100?</summary>
-            <p>We are building W360 in the open and we want 100 people in the room while we do it: 50 candidates and 50 hiring professionals. The First 100 takes W360 from prototype to market with us.</p>
+            <p>The First 100 are the founding members of the W360 ecosystem. Those who join will have opportunities to participate in beta testing and early adoption.</p>
           </details>
           <details>
             <summary><span>02</span>Is there a cost to join?</summary>
             <p>No. Founding members get 6 months free (worth $1,194).</p>
           </details>
           <details>
-            <summary><span>03</span>What is expected of a founding member?</summary>
+            <summary><span>03</span>How do I keep free access for life?</summary>
+            <p>As founding members, the First 100 have free access to W360 for the first six months post-launch (normally $199/month). Six Months Free. An Opportunity for a Lifetime. By actively participating, using the platform, sharing your experiences and helping shape the future of Workaholic360, you can earn lifetime free access. Your contributions today can unlock lasting benefits tomorrow.</p>
+          </details>
+          <details>
+            <summary><span>04</span>What is expected of a founding member?</summary>
             <p>Use the product early, test new features when they land, and tell us what is broken. Your input directly shapes what gets built next.</p>
           </details>
           <details>
-            <summary><span>04</span>Is the platform live yet?</summary>
-            <p>Not yet. Apply360 is still being built. The 350+ interviews, achieved for 12 people, came from our manual process. The expertise from that work is now an intelligence layer powering Apply360. The First 100 uses it first and helps us to refine things along the way.</p>
+            <summary><span>05</span>Is the platform live yet?</summary>
+            <p>The First 100 Community is live now and founding members are already participating there. Apply360 itself is still being built and tested. First 100 members get access when the MVP goes live, with soft launch targeted late January 2027. Join now and you are in the community today, with product access upon launch.</p>
           </details>
           <details>
-            <summary><span>05</span>What happens after I sign up?</summary>
+            <summary><span>06</span>What happens after I sign up?</summary>
             <p>You get the Welcome email immediately after signup, with your link to join the First 100 community in Circle. No spam: we only contact you about the First 100.</p>
           </details>
         </div>
@@ -588,7 +608,7 @@
             <h2>Ready to start applying strategically?</h2>
             <p>Join the First 100.</p>
             <ul class="join__perks">
-              <li>6 months free ($1,194/month)</li>
+              <li>6 months free (normally $199/month)</li>
               <li>Founding member badge</li>
             </ul>
           </div>
@@ -667,7 +687,7 @@
                   <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
               </div>
-              <p class="form__note">6 months free ($1,194/month).</p>
+              <p class="form__note">6 months free (normally $199/month).</p>
               <p class="form__fine">No spam. We'll only contact you about founding access.</p>
             </form>
 
@@ -717,7 +737,7 @@
                   <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
               </div>
-              <p class="form__note">6 months free ($1,194/month).</p>
+              <p class="form__note">6 months free (normally $199/month).</p>
               <p class="form__fine">No spam. We'll only contact you about founding access.</p>
             </form>
 
@@ -743,7 +763,7 @@
         </div>
         <div class="footer__cols">
           <div><h4>Ecosystem</h4><a href="#first100">First 100</a><a href="#apply">Apply</a><a href="#flywheel">Flywheel</a></div>
-          <div><h4>Learn more</h4><a href="#faq">FAQ</a><a href="#join">Join now</a><a href="#">Investors</a></div>
+          <div><h4>Learn more</h4><a href="#faq">FAQ</a><a href="#">Blog</a><a href="#join">Join now</a><a href="#">Investors</a></div>
           <div class="footer__connect"><h4>Connect with us</h4>
           <ul class="social" aria-label="W360 on social media">
               <li><a href="https://www.facebook.com/share/1HhSAeG7mK/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="W360 on Facebook">
@@ -758,6 +778,9 @@
               <li><a href="https://www.threads.com/@workaholic360?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" aria-label="W360 on Threads">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
               </a></li>
+              <li><a href="https://www.instagram.com/workaholic360/" target="_blank" rel="noopener noreferrer" aria-label="W360 on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+              </a></li>
               <li><a href="https://x.com/workaholic_360?s=11" target="_blank" rel="noopener noreferrer" aria-label="W360 on X">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
               </a></li>
@@ -766,7 +789,14 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© 2026 Workaholic360. All rights reserved. · <button type="button" class="footer__link" data-cookie-settings>Cookie settings</button></span>
+        <span>© 2026 Workaholic360. All rights reserved.</span>
+        <!-- Legal pages don't exist yet: replace the # links when they do -->
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="#" class="footer__link">Privacy Policy</a>
+          <a href="#" class="footer__link">Terms of Use</a>
+          <a href="#" class="footer__link">Cookie Policy</a>
+          <button type="button" class="footer__link" data-cookie-settings>Cookie settings</button>
+        </nav>
         <span class="footer__tagline">The 360° Employment Ecosystem</span>
       </div>
     </div>
