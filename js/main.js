@@ -270,9 +270,42 @@
     new IntersectionObserver(([en]) => africaMap.classList.toggle("is-live", en.isIntersecting)).observe(africaMap);
   }
 
+  /* ---------- First 100 seats ---------- */
+  // Starts from the hand-set fallback on the banner, then asks /api/seats (Circle member count).
+  // If the API is unreachable or not configured, the fallback number stays.
+  const countUp = !reduceMotion && "IntersectionObserver" in window;
+  const seats = document.querySelector(".seats");
+  if (seats) {
+    const applySeats = (filledRaw, totalRaw) => {
+      const total = parseInt(totalRaw, 10) || 100;
+      const filled = Math.min(Math.max(parseInt(filledRaw, 10) || 0, 0), total);
+      const setSeat = (key, value) => {
+        const el = seats.querySelector(`[data-seats="${key}"]`);
+        if (!el) return;
+        el.dataset.count = value;
+        if (!countUp) el.textContent = value;          // no animation: show it straight away
+        else if (el.dataset.counted) runCounter(el);  // already counted once: count to the new value
+        // otherwise the count-up below picks up the new target when it scrolls into view
+      };
+      setSeat("filled", filled);
+      setSeat("remaining", total - filled);
+      seats.style.setProperty("--fill", (filled / total) * 100 + "%");
+      const bar = seats.querySelector(".seats__bar");
+      if (bar) { bar.setAttribute("aria-valuemax", total); bar.setAttribute("aria-valuenow", filled); }
+    };
+    applySeats(seats.dataset.seatsFilled, seats.dataset.seatsTotal);
+    if (location.protocol !== "file:") {
+      fetch("/api/seats", { headers: { Accept: "application/json" } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Number.isFinite(d.filled)) applySeats(d.filled, d.total); })
+        .catch(() => {});
+    }
+  }
+
   /* ---------- Count-up numbers ---------- */
   const counters = document.querySelectorAll("[data-count]");
   const runCounter = (el) => {
+    el.dataset.counted = "1";
     const target = parseFloat(el.dataset.count);
     const suffix = el.dataset.suffix || "";
     const start = performance.now();
@@ -283,7 +316,7 @@
     };
     requestAnimationFrame(step);
   };
-  if (!reduceMotion && "IntersectionObserver" in window) {
+  if (countUp) {
     const cio = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); }
